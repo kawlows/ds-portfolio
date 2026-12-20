@@ -12,4 +12,6 @@ python -m http.server --directory _site
 
 `data/make_forecasts.py` recomputes the milk forecasts (needs pandas and statsmodels) and checks them against the scores in the coursework notebook.
 
+`tekken/` is the Tekken 8 match analysis, with its own README.
+
 The font is [Archivo](https://github.com/Omnibus-Type/Archivo), under the SIL Open Font License.

@@ -113,6 +113,9 @@ def check():
         for url in re.findall(r'(?:href|src)="([^"]+)"', text):
             if url.startswith(("http", "mailto:", "data:", "#")):
                 continue
+            if url.startswith("../"):  # the Tekken page also runs on its own, so it links relatively
+                assert (page.parent / url / "index.html").is_file(), f"{page}: missing {url}"
+                continue
             assert url.startswith(BASE + "/"), f"{page}: {url}"
             path, _, anchor = url[len(BASE):].partition("#")
             target = OUT / path.lstrip("/")
@@ -125,6 +128,7 @@ if __name__ == "__main__":
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(ROOT / "static", OUT / "static")
     shutil.copytree(ROOT / "images", OUT / "images")
+    shutil.copytree(ROOT / "tekken", OUT / "tekken", ignore=shutil.ignore_patterns("*.py", "*.md", "*.parquet", "__pycache__"))
     (OUT / "static/code.css").write_text(HtmlFormatter(style="friendly").get_style_defs(".highlight"))
     (OUT / ".nojekyll").touch()
     build_labs(); build_blog(); build_pages(); check()

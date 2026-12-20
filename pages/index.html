@@ -44,11 +44,24 @@ description: Projects and class work in machine learning, audio, computer vision
 
 <section class="wrap split work flip">
   <div>
-    <h2>Nikita, an offline study tutor</h2>
-    <p>Nikita answers medical and pharmacy questions, runs quizzes and reads images. It uses MedGemma 1.5, a 4-billion-parameter model, and everything runs on my own computer.</p>
-    <p>I tested the model before changing it: 47.1% on 210 medical entrance exam questions. It also almost never picked option D, even when D was right. Fine-tuning it is the next step. The code isn't public yet.</p>
+    <h2>Nikita, a medical study tutor</h2>
+    <p>Nikita helps medical and pharmacy students review. I gave the AI behind it 210 real entrance exam questions and it got 99 right. In the online quiz you answer the same questions and see if you can beat it.</p>
+    <p>Testing it turned up something odd. When the right answer was option D, it got only 3 of 45. So part of its score depends on where the answer sits. I've prepared training data that spreads the answers evenly, and fine-tuning is the next step.</p>
+    <p>The full version chats, reads images and remembers weak topics. It runs on the student's own computer with MedGemma 1.5, a 4-billion-parameter model.</p>
+    <p class="actions"><a class="button" href="https://kawlows.github.io/nikita/">Take the quiz</a> <a class="button quiet" href="https://github.com/kawlows/nikita">View the code</a></p>
   </div>
-  <img class="shot" src="{{base}}/static/img/nikita.webp" width="1776" height="1140" alt="Nikita's start screen with sample questions and a text box" loading="lazy">
+  <img class="shot" src="{{base}}/static/img/nikita.webp" width="1776" height="1140" alt="Nikita's quiz page, where a seven-part pill organiser picks the subject" loading="lazy">
+</section>
+
+<section class="wrap split work">
+  <img class="shot" src="{{base}}/static/img/tekken.webp" width="1776" height="1140" alt="Character select screen showing King with 47 wins and Roger with 53 out of 100" loading="lazy">
+  <div>
+    <h2>What decides a Tekken 8 match</h2>
+    <p>I play Tekken for my university, so I wanted to know how much the matchup really matters. I sampled 671,349 ranked matches from a public database and tested it.</p>
+    <p>Rating and rank together called 65.4% of winners in matches the models hadn't seen. Adding the characters and the matchup didn't improve that, even at high ranks. Once I corrected for checking 903 pairings, none of them clearly stood out.</p>
+    <p>You can pick any two of the 43 characters and see the odds.</p>
+    <p class="actions"><a class="button" href="{{base}}/tekken/">Pick a fight</a> <a class="button quiet" href="https://github.com/kawlows/ds-portfolio/tree/main/tekken">View the code</a></p>
+  </div>
 </section>
 
 <section class="wrap" id="class-work">
