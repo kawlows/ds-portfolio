@@ -1,0 +1,19 @@
+title: 54 years of Australian beer production
+description: What a straight line gets wrong about quarterly beer production from 1956 to 2010.
+
+<main class="wrap article">
+<header><h1>54 years of Australian beer production</h1>
+<p class="lead">We fitted a straight line to 218 quarters of production to see whether time alone explains it. It explains 27%.</p>
+<p>Time series coursework with Hannah Llesis, Yvonne Bitco, Emmanuel Sevilla, Cristobal Tion and Ross Jervin Ruiz.</p></header>
+<figure class="chart" data-unit=" ML" data-title="Quarterly beer production in megalitres" data-series='[{"key":"actual","name":"Beer production","color":"#257de0"},{"key":"line","name":"Straight-line fit","color":"#f47230"}]' data-min="200" data-max="600" data-step="100" data-ticks="6">
+<script type="application/json">{{data:beer}}</script></figure>
+<div class="prose">
+<h2>What the series shows</h2>
+<p>Production grew fast from 1956 into the 1970s, then levelled off and slipped a little. The fourth quarter was the highest in all 54 full years, and the second was the lowest in 48 of them.</p>
+<h2>Why a straight line isn't enough</h2>
+<p>The upward slope is statistically significant (p &lt; 0.001), which could easily be mistaken for a good model. R² is only 0.27, and the line keeps rising through the decades when production was flat.</p>
+<p>The errors also follow each other over time, with a Durbin-Watson statistic of 0.86 where a healthy model sits near 2. That breaks an assumption the regression depends on.</p>
+<p>Adding the quarter to the model raised R² to 0.53. It still left strong patterns in the errors, so this series needs a proper time series model.</p>
+</div>
+</main>
+<script src="{{base}}/static/chart.js"></script>

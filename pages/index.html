@@ -1,0 +1,98 @@
+title: Karl Michael Gaca, data science student
+description: Projects and class work in machine learning, audio, computer vision and forecasting by a fourth-year data science student at USTP Cagayan de Oro.
+
+<main>
+<header class="hero wrap">
+  <h1>Karl Michael Gaca</h1>
+  <div>
+    <p class="lead">I'm a fourth-year data science student at USTP Cagayan de Oro. I build machine learning projects in Python, and I also work on the hardware and networks they run on. I'm looking for a 2027 internship in data science, machine learning, data analysis or IT.</p>
+    <p class="actions"><a class="button" href="mailto:gaca.karlmichael@gmail.com">Email me</a> <a class="button quiet" href="#projects">See my projects</a></p>
+  </div>
+</header>
+
+<section class="dark" id="projects">
+  <img class="band" src="{{base}}/static/img/coop-spectrogram.webp" width="2000" height="640" alt="Spectrogram of five seconds of sound from a poultry pen: a faint call on the left and a loud one on the right">
+  <div class="wrap split">
+    <div>
+      <h2>SONARA, a listening system for poultry pens</h2>
+      <p>SONARA listens to chickens and flags sounds of respiratory distress, so a keeper knows which pen to check first. Small ESP32 microphones send five-second clips to a Raspberry Pi, where a neural network scores each one.</p>
+      <p>The picture above is one of those clips, recorded in a real pen in October 2026. Time runs left to right, pitch runs bottom to top, and brighter means louder.</p>
+      <p>I came up with the idea of using sound, then worked on the methodology and the sensor network. I built it with Gabriella Mae Lapad and Clark James Tagalog, with Jhun Brian Andam as our adviser.</p>
+      <p><a href="https://www.ustp.edu.ph/ustp-team-sonara-wins-best-project-of-the-year-at-2026-bpi-dost-innovation-awards-marking-back-to-back-wins-for-data-science/">Read USTP's article about the award</a></p>
+    </div>
+    <dl class="facts">
+      <div><dt>Best Project of the Year</dt><dd>2026 BPI-DOST Innovation Awards, out of 10 national finalists</dd></div>
+      <div><dt>91% accuracy</dt><dd>on 915 clips the model had never heard</dd></div>
+      <div><dt>52 ms</dt><dd>median time to score a clip on a Raspberry Pi 4</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="wrap split work">
+  <div class="pair">
+    <img src="{{base}}/static/img/leaf-photo.webp" alt="Close photo of rice leaves, one with a blast lesion" loading="lazy">
+    <img src="{{base}}/static/img/leaf-heatmap.webp" alt="The same photo with a heatmap; the red area covers the lesion" loading="lazy">
+  </div>
+  <div>
+    <h2>Rice leaf disease classifier</h2>
+    <p>Give it a photo of a rice plant and it names the most likely of nine diseases and pests, or says the plant is normal. The heatmap marks in red the part of the photo that counted most. Here it landed on the blast lesion.</p>
+    <p>Of the 10,407 photos in the dataset, 7,777 have a near twin. We kept twins on the same side of the train and test split, because otherwise the score would look better than it is. The best model, a ResNet18, got 88.6% of 1,409 test photos right. Downy mildew is still its weakest class.</p>
+    <p>This was a DS411 team project with Vincent Omar Galorio, Francis Torillo, Ross Jervin Lorenz Ruiz and Ray Bernados.</p>
+    <p class="actions"><a class="button" href="https://huggingface.co/spaces/kawlows/rice-leaf-disease-classifier">Try the demo</a> <a class="button quiet" href="https://github.com/kawlows/DS411_RiceLeafCNN">View the code</a></p>
+  </div>
+</section>
+
+<section class="wrap split work flip">
+  <div>
+    <h2>Nikita, an offline study tutor</h2>
+    <p>Nikita answers medical and pharmacy questions, runs quizzes and reads images. It uses MedGemma 1.5, a 4-billion-parameter model, and everything runs on my own computer.</p>
+    <p>I tested the model before changing it: 47.1% on 210 medical entrance exam questions. It also almost never picked option D, even when D was right. Fine-tuning it is the next step. The code isn't public yet.</p>
+  </div>
+  <img class="shot" src="{{base}}/static/img/nikita.webp" width="1776" height="1140" alt="Nikita's start screen with sample questions and a text box" loading="lazy">
+</section>
+
+<section class="wrap" id="class-work">
+  <h2>Class work</h2>
+  <div class="cards">
+    <a class="card" href="{{base}}/milk-forecast/">
+      <h3>Forecasting milk production</h3>
+      <p>Our best model missed two years of monthly production by 1.23% on average.</p>
+      <div class="bars" role="img" aria-label="Forecast error in RMSE: additive Holt-Winters 12.8, multiplicative Holt-Winters 19.7, last year's value 21.2">
+        <span>Additive Holt-Winters</span><i style="--v:60.2%"></i><b>12.8</b>
+        <span>Multiplicative Holt-Winters</span><i class="rest" style="--v:92.7%"></i><b>19.7</b>
+        <span>Same month last year</span><i class="rest" style="--v:100%"></i><b>21.2</b>
+      </div>
+      <small>Forecast error (RMSE), lower is better</small>
+    </a>
+    <a class="card" href="{{base}}/airline-sentiment/">
+      <h3>Reading airline complaints</h3>
+      <p>A linear model sorts tweets as negative, neutral or positive, and finds 88% of the complaints.</p>
+      <div class="bars" role="img" aria-label="Share of each class found: negative 88%, neutral 59%, positive 70%">
+        <span>Negative</span><i style="--v:88.4%"></i><b>88%</b>
+        <span>Neutral</span><i class="rest" style="--v:58.6%"></i><b>59%</b>
+        <span>Positive</span><i class="rest" style="--v:69.7%"></i><b>70%</b>
+      </div>
+      <small>Share of each class the model found (recall)</small>
+    </a>
+  </div>
+  <ul class="list">
+    <li><a href="{{base}}/blog-learning-rate-cnn/">How learning rate shapes a small CNN</a><p>I trained one network four times and changed only the learning rate. One run reached 80% in two epochs. Another got stuck at random guessing, and I traced that to dead ReLU units.</p></li>
+    <li><a href="{{base}}/laboratory-task-7-pretrained-models/">Five pretrained models on cats and dogs</a><p>ViT-B/16 was the most accurate at 93.7% and by far the slowest. All five missed cats more often than dogs.</p></li>
+    <li><a href="{{base}}/beer-production/">54 years of Australian beer production</a><p>A straight line explains only 27% of the series. Growth stopped in the 1970s and the last quarter peaks every year.</p></li>
+    <li><a href="https://github.com/kawlows/cloudcom">CloudCom, an online store with its own reporting database</a><p>A React and FastAPI store on PostgreSQL. A scheduled job copies sales into a second database that feeds the analytics page.</p></li>
+    <li><a href="{{base}}/laboratory-task-6-cnn-architecture/">Building a CNN from a diagram</a><p>I turned an architecture drawing into a working PyTorch network, which scored 96.3% on MNIST after one epoch.</p></li>
+    <li><a href="{{base}}/laboratory-task-4-linear-regression/">Predicting diabetes progression</a><p>A small PyTorch network on 442 patient records, off by 49.6 points on average.</p></li>
+    <li><a href="{{base}}/laboratory-task-3-forward-backward-propagation/">Backpropagation in NumPy</a><p>Gradients and a weight update written out without a deep learning library. It continues from the <a href="{{base}}/laboratory-task-2-forward-pass/">forward pass by hand</a>.</p></li>
+    <li><a href="{{base}}/laboratory-task-5-tensor-operations/">Tensor operations in PyTorch</a><p>Creating, reshaping, slicing and multiplying tensors.</p></li>
+  </ul>
+</section>
+
+<section class="wrap split about" id="about">
+  <h2>About me</h2>
+  <div>
+    <p>I like taking something that looks abstract on paper, like a diagram or a formula, and watching it run once it's turned into code. My main interests are computer vision, time series, and finding out why a model gets something wrong.</p>
+    <p>I work mostly in Python with PyTorch, scikit-learn, pandas and NumPy. I also use SQL, Git and some R, and I've worked with ESP32 boards, the Raspberry Pi and networking.</p>
+    <p>Outside class I play Tekken for TRACE USTP. I placed third at Alliance Games Mindanao in 2026. I'm also vice president internal of USTP Playmakers, after serving as its president, and I received the Leadership Award at Kahanas, USTP's arts and culture awards, in 2025 and 2026.</p>
+  </div>
+</section>
+</main>

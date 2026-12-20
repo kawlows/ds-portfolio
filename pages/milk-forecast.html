@@ -1,0 +1,26 @@
+title: Forecasting milk production
+description: Comparing four ways to forecast two years of monthly milk production. Additive Holt-Winters had the lowest error.
+
+<main class="wrap article">
+<header><h1>Forecasting milk production</h1>
+<p class="lead">Two years of monthly milk production, forecast from the twelve years before. The best model was off by 1.23% on average.</p>
+<p>Time series coursework with Hannah Llesis, Yvonne Bitco, Emmanuel Sevilla, Cristobal Tion and Ross Jervin Ruiz.</p></header>
+<figure class="chart" data-unit="" data-title="Milk production forecasts, 1974 to 1975" data-series='[{"key":"actual","name":"Actual","color":"#191919"},{"key":"add","name":"Additive Holt-Winters","color":"#257de0"},{"key":"mul","name":"Multiplicative Holt-Winters","color":"#f47230"}]' data-min="750" data-max="1050" data-step="50" data-ticks="6">
+<script type="application/json">{{data:milk}}</script></figure>
+<div class="prose">
+<h2>The data</h2>
+<p>The series has one value a month from January 1962 to December 1975. Production climbs until about 1972 and then levels off. Every year it peaks in May and is lowest in November or February, and the size of that swing barely changes.</p>
+<p>We trained on the first 144 months and kept the last 24 for testing.</p>
+<h2>Results</h2>
+<div class="scroll"><table class="num">
+<thead><tr><th>Model</th><th>RMSE</th><th>Average error (MAPE)</th><th>MASE</th></tr></thead>
+<tbody><tr><td>Additive Holt-Winters</td><td>12.79</td><td>1.23%</td><td>0.46</td></tr>
+<tr><td>Multiplicative Holt-Winters</td><td>19.69</td><td>1.72%</td><td>0.67</td></tr>
+<tr><td>Same month last year</td><td>21.24</td><td>2.11%</td><td>0.79</td></tr>
+<tr><td>Last known value</td><td>82.61</td><td>7.22%</td><td>2.85</td></tr></tbody></table></div>
+<p>The additive model won on all three measures. That fits the data: the yearly swing stays about the same size as production grows, and the additive model assumes exactly that. The multiplicative model makes the swing grow with production, so it overshot the 1975 peak.</p>
+<h2>Where it went wrong</h2>
+<p>In 1975 the additive model forecast too high, by 11.8 units a month on average. Growth had slowed that year, from about 16 units to about 4, and the model kept following its old trend. A damped trend would be a good next thing to try.</p>
+</div>
+</main>
+<script src="{{base}}/static/chart.js"></script>
