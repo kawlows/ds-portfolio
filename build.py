@@ -43,7 +43,8 @@ MATHJAX = ('<script>MathJax={tex:{inlineMath:[["$","$"],["\\\\(","\\\\)"]]}}</sc
 def write(address, title, description, body, head=""):
     page = LAYOUT
     for key, value in {"title": html.escape(title), "description": html.escape(description, quote=True),
-                       "head": head, "body": body}.items():
+                       "head": head, "body": body,
+                       "credit": '\n    <p class="credit">SONARA award photo from USTP.</p>' if "sonara-team" in body else ""}.items():
         page = page.replace("{{" + key + "}}", value)
     target = OUT / address / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
