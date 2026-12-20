@@ -60,7 +60,7 @@ small { color: var(--soft); font-size: .875rem; }
 .list li { display: grid; grid-template-columns: 1fr 1.25fr; gap: .25rem 3rem; padding-block: 1.35rem; border-top: 1px solid var(--line); }
 .list > li > a { font-weight: 600; font-size: 1.1875rem; line-height: 1.35; justify-self: start; }
 .list p { margin: 0; color: #3b3b3b; }
-.about { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
+.last { padding-bottom: clamp(4.5rem, 10vw, 8.5rem); }
 
 footer { background: var(--yellow); color: #111; }
 footer .wrap { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
