@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is it the matchup, or you? Tekken 8 match analysis</title>
+<meta name="description" content="What 671,349 ranked Tekken 8 matches say about rating, characters and matchups. Pick two characters and see the odds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
+<style>
+/* Hallmark · shape: app screen · genre: playful · theme: Console (deal 2/3, seed tekken-fighting-game-match-11e3·36aef635·2026-12-20·r0)
+ * nav: top bar, the author and the code · signature: a character select screen where the life bars are the odds · states: loading, error, full
+ * console: graphite · axes: dark/grotesk-sans/chromatic-amber · contrast: pass · v2.0.0 */
+/* Hallmark · waive 26b · no disabled attribute in the markup or script · every control always works */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: V, warm and cool mean player one and player two here, not person and instrument */
+:root {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
+  --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(73% 0.01 250);
+  --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(45% 0.012 250);
+  --color-p1: #f47230; --color-p2: #4a9bff; --color-p1-soft: oklch(30% 0.07 45); --color-p2-soft: oklch(30% 0.07 255); --color-on: oklch(15% 0.02 250);
+  --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-figure: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --radius-card: 10px; --radius-pill: 6px;
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 120px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 2.5rem; --text-hero: 4rem; --text-odds: 4.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 220ms;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-rule-2) var(--color-paper); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--color-p1-soft); }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+h1, h2 { margin: 0; font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1 { font-size: var(--text-hero); } h2 { font-size: var(--text-xl); }
+p { margin: 0; max-width: 62ch; color: var(--color-ink-2); text-wrap: pretty; }
+a { color: var(--color-ink); text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
+a:hover { text-decoration-color: var(--color-p1); } a:active { color: var(--color-p1); }
+button, select, input { font: inherit; color: inherit; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-inline: var(--space-xl); }
+.fig { font-family: var(--font-figure); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+.small { font-size: var(--text-sm); color: var(--color-muted); }
+.bar { border-bottom: 1px solid var(--color-rule); }
+.bar .wrap { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); font-size: var(--text-sm); }
+
+.hero { padding-block: var(--space-xl) var(--space-3xl); }
+.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-xl); }
+
+/* The fight: two life bars that meet at the count of matches */
+.versus { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); gap: var(--space-xs) var(--space-md); align-items: end; }
+.side { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); min-width: 0; }
+.side.two { flex-direction: row-reverse; }
+.side b { font-weight: 500; font-size: var(--text-xl); letter-spacing: -0.03em; line-height: 1.1; min-width: 0; }
+.side .fig { font-size: var(--text-odds); line-height: 1; }
+.one .fig { color: var(--color-p1); } .two .fig { color: var(--color-p2); }
+.life { height: 34px; overflow: hidden; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule-2); border-radius: 3px; }
+.life i { display: block; height: 100%; transform: scaleX(var(--v, .5)); transition: transform var(--dur-short) var(--ease-out); }
+.life.l i { background: var(--color-p1); transform-origin: right; } .life.r i { background: var(--color-p2); transform-origin: left; }
+.clock { grid-row: 1 / 3; grid-column: 2; align-self: end; display: grid; justify-items: center; text-align: center; line-height: 1.2; }
+.clock .fig { font-size: 2.25rem; line-height: 1.1; }
+.say { margin: var(--space-md) 0 var(--space-lg); min-height: 3.2em; max-width: none; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-md); }
+.turn { display: flex; border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); overflow: hidden; }
+.turn button { min-height: 44px; padding: 0 var(--space-md); border: 0; background: var(--color-paper-2); color: var(--color-ink-2); font-weight: 500; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.turn button:hover { background: var(--color-rule); } .turn button:active { background: var(--color-rule-2); }
+.turn button:focus-visible { outline-offset: -4px; }
+.turn [aria-pressed=true]:first-child { background: var(--color-p1); color: var(--color-on); } .turn [aria-pressed=true]:last-child { background: var(--color-p2); color: var(--color-on); }
+.lead-in { display: flex; align-items: center; gap: var(--space-md); flex: 0 1 560px; font-size: var(--text-sm); }
+.lead-in input { flex: 1; min-width: 0; height: 44px; accent-color: var(--color-ink); cursor: pointer; }
+.lead-in .fig { width: 5ch; text-align: right; font-size: var(--text-md); }
+.roster { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 1px; padding: 1px; background: var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
+.roster button { position: relative; min-height: 48px; padding: 0 var(--space-2xs); border: 0; background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; line-height: 1.15; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.roster button:hover { background: var(--color-rule); color: var(--color-ink); } .roster button:active { background: var(--color-rule-2); }
+.roster button:focus-visible { outline-offset: -3px; z-index: 1; }
+.roster .is1 { background: var(--color-p1); color: var(--color-on); } .roster .is2 { background: var(--color-p2); color: var(--color-on); }
+.roster .is1.is2 { background: linear-gradient(90deg, var(--color-p1) 50%, var(--color-p2) 50%); }
+.roster .is1:hover, .roster .is2:hover { color: var(--color-on); }
+
+.part { padding-bottom: var(--space-3xl); }
+.two-col { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+.two-col h2, .stack h2 { margin-bottom: var(--space-lg); } .two-col p + p { margin-top: var(--space-md); }
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+caption { text-align: left; padding-bottom: var(--space-sm); color: var(--color-ink); font-weight: 500; }
+th, td { padding: var(--space-sm) 0; border-top: 1px solid var(--color-rule); text-align: left; font-weight: 400; color: var(--color-ink-2); }
+thead th { border: 0; font-size: var(--text-sm); color: var(--color-muted); padding-top: 0; }
+td.fig, th.n { text-align: right; } td.fig { color: var(--color-ink); }
+
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font: 400 13px var(--font-body); fill: var(--color-muted); }
+.chart .grid { stroke: var(--color-rule); } .chart .line { fill: none; stroke: var(--color-p1); stroke-width: 2.5; }
+.chart circle { fill: var(--color-p1); stroke: var(--color-paper); stroke-width: 2; } .chart .hit { fill: transparent; stroke: none; cursor: default; }
+.chart .named { fill: var(--color-ink); font-size: 15px; }
+.tip { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, calc(-100% - 14px)); padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-3); font-size: var(--text-sm); line-height: 1.4; white-space: nowrap; }
+details { margin-top: var(--space-md); font-size: var(--text-sm); } summary { cursor: pointer; color: var(--color-ink-2); min-height: 32px; } summary:hover { color: var(--color-ink); }
+.models td:nth-child(2) { width: 46%; } .track { display: block; height: 12px; background: var(--color-paper-3); } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--color-p2); border-radius: 0 3px 3px 0; }
+
+.filters { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-lg) 0; }
+.filters label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+select { min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-3); color: var(--color-ink); cursor: pointer; } select:hover { border-color: var(--color-ink-2); }
+.cast th, .cast td { padding: var(--space-2xs) 0; border-color: var(--color-paper-2); } .cast th[scope=row] { width: 130px; color: var(--color-ink); } .cast .plot-cell { padding-inline: var(--space-md); } .cast .n, .cast .fig { width: 96px; }
+.cast tbody tr:hover { background: var(--color-paper-2); }
+.plot { position: relative; height: 22px; background: linear-gradient(var(--color-rule-2), var(--color-rule-2)) calc((50 - var(--lo)) / (var(--hi) - var(--lo)) * 100%) 0 / 1px 100% no-repeat; }
+.plot i { position: absolute; top: 10px; height: 2px; background: var(--color-muted); } .plot b { position: absolute; top: 6px; width: 10px; height: 10px; transform: translateX(-50%); border-radius: 50%; background: var(--color-p1); }
+.ends { display: flex; justify-content: space-between; }
+
+.scores { display: grid; grid-template-columns: var(--cols); gap: 2px; margin: var(--space-lg) 0 var(--space-md); }
+.scores div { display: grid; gap: var(--space-2xs); padding: var(--space-md); background: var(--color-paper-2); border-top: 6px solid var(--color-p2); } .scores .fig { font-size: var(--text-xl); line-height: 1.1; }
+.foot { border-top: 1px solid var(--color-rule); padding-block: var(--space-xl) var(--space-2xl); }
+.foot p { font-size: var(--text-sm); color: var(--color-muted); }
+
+@media (max-width: 64rem) {
+  :root { --text-hero: 3rem; --text-odds: 3.25rem; --text-xl: 2rem; --space-3xl: 88px; }
+  .roster { grid-template-columns: repeat(6, minmax(0, 1fr)); } .intro, .two-col { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .two-col { gap: var(--space-xl); }
+}
+@media (max-width: 40rem) {
+  :root { --text-hero: 2.5rem; --text-odds: 2.5rem; --text-xl: 1.625rem; --space-xl: 24px; --space-3xl: 72px; }
+  .wrap { padding-inline: var(--space-md); }
+  .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .versus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) 2px; } .clock { display: none; }
+  .side, .side.two { flex-direction: column; align-items: flex-start; gap: 0; } .side.two { align-items: flex-end; } .side b { font-size: var(--text-lg); }
+  .lead-in { flex-basis: 100%; flex-wrap: wrap; } .turn { width: 100%; } .turn button { flex: 1; min-width: 0; }
+  .cast .pick { display: none; } .cast th[scope=row] { width: 88px; font-size: var(--text-sm); } .cast .n, .cast .fig { width: 52px; } .cast .plot-cell { padding-inline: var(--space-xs); }
+  .scores div { padding: var(--space-sm) var(--space-xs); } .lists { gap: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap"><a href="../">Karl Michael Gaca</a><a href="https://github.com/kawlows/ds-portfolio/tree/main/tekken">Code on GitHub</a></div></header>
+<main id="app"><div class="wrap hero"><p>Loading the matches…</p></div></main>
+<footer class="foot"><div class="wrap"><p>Match data from <a href="https://wank.wavu.wiki/">Wavu Wank</a>, a community site that records public ranked replays. I removed every player name and ID. This is a fan project and isn’t affiliated with Bandai Namco.</p></div></footer>
+
+<template id="page">
+  <section class="wrap hero">
+    <div class="intro"><h1>Is it the matchup, or you?</h1>
+      <p>In <span data-v="matches"></span> ranked Tekken 8 matches, the rating gap mattered and the matchup barely did. Pick a fight to see the odds.</p></div>
+    <div class="versus">
+      <div class="side one"><b id="n1"></b><span class="fig" id="o1"></span></div>
+      <div class="clock"><span class="small">out of</span><span class="fig">100</span></div>
+      <div class="side two"><b id="n2"></b><span class="fig" id="o2"></span></div>
+      <div class="life l"><i id="b1"></i></div><div class="life r"><i id="b2"></i></div>
+    </div>
+    <p class="say" id="say" aria-live="polite"></p>
+    <div class="controls">
+      <div class="turn" role="group" aria-label="Whose character to pick"><button type="button" id="t1">Pick yours</button><button type="button" id="t2">Pick your opponent</button></div>
+      <label class="lead-in"><span>Your rating lead</span><input type="range" id="lead" min="-400" max="400" step="25" value="0"><span class="fig" id="leadv">0</span></label>
+    </div>
+    <div class="roster" id="roster" role="group" aria-label="Characters"></div>
+  </section>
+
+  <section class="wrap part two-col">
+    <div><h2>No single matchup stands out</h2>
+      <p>I compared all <span data-v="pairs"></span> pairings with what the ratings and the two characters’ overall strength predict. After correcting for testing so many, none was clearly off. The typical pairing moves the odds by about <span data-v="swing"></span> points.</p>
+      <p>Roger, the newest character, is the odd one out. He beats equally rated opponents about <span data-v="roger"></span> of the time, whoever they play.</p>
+      <p>For a typical pairing I could only have spotted a gap of about <span data-v="detect"></span> points or more, so treat small differences in these lists as noise.</p></div>
+    <div class="lists"><table id="easy"></table><table id="hard"></table></div>
+  </section>
+
+  <section class="wrap part two-col">
+    <div><h2>The rating gap does most of the work</h2>
+      <p>A player about 175 points ahead wins 7 matches in 10. At 450 points it’s closer to 9 in 10.</p>
+      <p>Each rating belongs to one player on one character, so part of a character’s strength is already inside it.</p></div>
+    <div><div class="chart" id="curve"></div>
+      <details><summary>See the numbers</summary><table id="curve-table"></table></details></div>
+  </section>
+
+  <section class="wrap part two-col">
+    <div><h2>Knowing the matchup doesn’t help call the winner</h2>
+      <p>I trained five models on the earlier 80% of matches and tested them on the latest 20%. Characters, matchups and a much more flexible model added nothing to rating and rank.</p>
+      <p>Matchups should matter more among strong players, so I checked the <span data-v="topMatches"></span> matches at God of Destruction II and up on their own. It was the same there: <span data-v="topMatchups"></span> of winners called with it, <span data-v="topSkill"></span> without.</p></div>
+    <table class="models" id="models"></table>
+  </section>
+
+  <section class="wrap part stack">
+    <h2>Who wins more often</h2>
+    <p>This is the raw win rate, without mirror matches. It mixes how strong a character is with who plays them. The line through each dot is the 95% margin of error.</p>
+    <div class="filters"><label>Rank<select id="tier"></select></label><label>Sort by<select id="sort"><option value="0">Win rate</option><option value="1">Most played</option><option value="2">Name</option></select></label></div>
+    <table class="cast" id="cast"></table>
+  </section>
+
+  <section class="wrap part two-col">
+    <div><h2>Sweeps are common</h2>
+      <p>If every round were a coin flip, a quarter of matches would end 3-0. The real share is higher, as you’d expect when one player is often stronger.</p>
+      <p>Standing on the player one side doesn’t help. It won <span data-v="side"></span> of matches.</p></div>
+    <div><div class="scores" id="scores"></div><p class="small">Final score, share of matches</p></div>
+  </section>
+
+  <section class="wrap part two-col">
+    <h2>How I did it</h2>
+    <div><p>I took 160 random windows of about 12 minutes from <span data-v="dates"></span>. That gave <span data-v="matches"></span> matches from <span data-v="players"></span> players. Draws are left out of the win rates.</p>
+      <p>The odds come from a logistic regression on rating and characters, plus a matchup term that shrinks towards zero when there are few matches. I also estimated the matchups in two separate halves of the data. They agreed only weakly, with a correlation of <span data-v="agree"></span>.</p>
+      <p>The site can’t see disconnects, and the data covers four weeks and two versions of the game. Tournament play could look different.</p></div>
+  </section>
+</template>
+
+<script>
+const $ = id => document.getElementById(id), app = $("app");
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const num = n => n.toLocaleString("en-US");
+let D, pick = [2, 42], turn = 0;
+
+// Chance that character a beats b, given a's rating lead.
+function odds(a, b, lead) {
+  const even = a === b ? .5 : D.even[a][b] / 100, g = lead / 100;
+  return 1 / (1 + Math.exp(-(Math.log(even / (1 - even)) + D.skill[0] * g + D.skill[1] * Math.sign(g) * Math.abs(g) ** 1.5)));
+}
+function fight() {
+  const [a, b] = pick, lead = +$("lead").value, p = odds(a, b, lead), you = Math.round(p * 100), [x, y] = [D.chars[a], D.chars[b]];
+  $("n1").textContent = x; $("n2").textContent = y; $("o1").textContent = you; $("o2").textContent = 100 - you;
+  $("b1").style.setProperty("--v", p); $("b2").style.setProperty("--v", 1 - p);
+  $("leadv").textContent = lead > 0 ? "+" + lead : lead;
+  const gap = lead ? `With a rating ${Math.abs(lead)} points ${lead > 0 ? "higher" : "lower"}` : "At equal ratings";
+  $("say").textContent = a === b ? `${gap}, you’d win about ${you} of 100 ${x} mirror matches.` : `${gap}, your ${x} would win about ${you} of 100 matches against ${y}. The estimate uses ${num(D.count[a][b])} real matches of this pairing.`;
+  [...$("roster").children].forEach((t, i) => { t.classList.toggle("is1", i === a); t.classList.toggle("is2", i === b); t.ariaPressed = String(i === pick[turn]); });
+  $("t1").ariaPressed = String(turn === 0); $("t2").ariaPressed = String(turn === 1);
+  const others = D.chars.map((name, i) => i).filter(i => i !== a).sort((i, j) => D.even[a][j] - D.even[a][i]);
+  const list = (id, title, rows) => $(id).replaceChildren(el("caption", { textContent: title }), el("tbody", {}, ...rows.map(i => el("tr", {}, el("th", { scope: "row", textContent: D.chars[i] }), el("td", { className: "fig", textContent: D.even[a][i].toFixed(1) + "%" })))));
+  list("easy", `Best for ${x}`, others.slice(0, 5)); list("hard", `Worst for ${x}`, others.slice(-5).reverse());
+}
+
+function curve() {
+  const W = 640, H = 360, L = 44, B = 46, x = v => L + v / 700 * (W - L - 20), y = v => H - B - (v - 50) / 50 * (H - B - 16), box = $("curve"), tip = el("div", { className: "tip", hidden: true });
+  const line = (x1, y1, x2, y2) => `<line class="grid" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`;
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Win rate of the higher rated player rises from 51% with almost no rating lead to 94% at about 680 points">` +
+    [50, 60, 70, 80, 90, 100].map(v => line(L, y(v), W - 20, y(v)) + `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("") +
+    [0, 200, 400, 600].map(v => `<text x="${x(v)}" y="${H - B + 22}" text-anchor="middle">${v}</text>`).join("") +
+    `<text x="${(W + L) / 2}" y="${H - 4}" text-anchor="middle">Rating lead</text><text class="named" x="${L + 12}" y="${y(96)}">Higher rated player wins</text>` +
+    `<polyline class="line" points="${D.curve.map(([g, w]) => x(g) + "," + y(w)).join(" ")}"/>` + D.curve.map(([g, w]) => `<circle cx="${x(g)}" cy="${y(w)}" r="5"/>`).join("") + D.curve.map(([g, w]) => `<circle class="hit" cx="${x(g)}" cy="${y(w)}" r="18"/>`).join("") + "</svg>";
+  box.append(tip);
+  box.querySelectorAll(".hit").forEach((c, i) => {
+    const [g, w, n] = D.curve[i];
+    c.onpointerenter = () => { tip.hidden = false; tip.textContent = `${g} points ahead: won ${w}% of ${num(n)}`; tip.style.left = Math.min(Math.max(x(g) / W * 100, 22), 78) + "%"; tip.style.top = y(w) / H * 100 + "%"; };
+    c.onpointerleave = () => tip.hidden = true;
+  });
+  table("curve-table", ["Average rating lead", "Win rate", "Matches"], D.curve.map(([g, w, n]) => [g, w + "%", num(n)]));
+}
+const table = (id, heads, rows) => $(id).replaceChildren(el("thead", {}, el("tr", {}, ...heads.map((h, i) => el("th", { scope: "col", className: i ? "n" : "", textContent: h })))),
+  el("tbody", {}, ...rows.map(r => el("tr", {}, ...r.map((v, i) => el(i ? "td" : "th", { className: i ? "fig" : "", textContent: v }))))));
+
+function models() {
+  $("models").replaceChildren(el("caption", { textContent: "Winners called correctly in the latest 20% of all matches" }), el("tbody", {}, ...Object.entries(D.scores).map(([name, [right]]) => {
+    const bar = el("i"); bar.style.setProperty("--v", right * 100);
+    return el("tr", {}, el("th", { scope: "row", textContent: name }), el("td", {}, el("span", { className: "track" }, bar)), el("td", { className: "fig", textContent: (right * 100).toFixed(1) + "%" }));
+  })));
+}
+
+function cast() {
+  const t = +$("tier").value - 1, sort = +$("sort").value;
+  const rows = D.chars.map((name, i) => ({ name, r: t < 0 ? D.rates[i] : D.tierRates[i][t] })), all = rows.reduce((s, c) => s + c.r[2], 0);
+  rows.sort((a, b) => sort === 2 ? a.name.localeCompare(b.name) : sort ? b.r[2] - a.r[2] : b.r[0] - a.r[0]);
+  const lo = Math.floor(Math.min(...rows.map(c => c.r[0] - c.r[1])) - .5), hi = Math.ceil(Math.max(...rows.map(c => c.r[0] + c.r[1])) + .5), at = v => (v - lo) / (hi - lo) * 100;
+  $("cast").replaceChildren(el("thead", {}, el("tr", {}, el("th", { scope: "col", textContent: "Character" }), el("th", { scope: "col", className: "plot-cell" }, el("span", { className: "ends" }, el("span", { textContent: lo + "%" }), el("span", { textContent: hi + "%" }))), el("th", { scope: "col", className: "n", textContent: "Wins" }), el("th", { scope: "col", className: "n pick", textContent: "Picked" }))),
+    el("tbody", {}, ...rows.map(({ name, r: [w, m, n] }) => {
+      const line = el("i"), dot = el("b"), plot = el("div", { className: "plot", title: `${name}: ${w}% of ${num(n)} matches, give or take ${m}` }, line, dot);
+      plot.style.setProperty("--lo", lo); plot.style.setProperty("--hi", hi); line.style.left = at(w - m) + "%"; line.style.width = 2 * m / (hi - lo) * 100 + "%"; dot.style.left = at(w) + "%";
+      return el("tr", {}, el("th", { scope: "row", textContent: name }), el("td", { className: "plot-cell" }, plot), el("td", { className: "fig", textContent: w.toFixed(1) + "%" }), el("td", { className: "fig pick", textContent: (n / all * 100).toFixed(1) + "%" }));
+    })));
+}
+
+fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(data => {
+  D = data; app.replaceChildren($("page").content.cloneNode(true));
+  const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
+  const facts = { matches: num(D.matches), players: num(D.players), pairs: num(D.pairs), swing: D.swing, detect: D.detect, roger: Math.round(D.even[D.chars.indexOf("Roger")].reduce((a, b) => a + b, 0) / D.chars.length) + "%", agree: D.agree, side: D.side[0].toFixed(1) + "%", dates: `${day(D.from)} to ${day(D.to)} ${D.to.slice(0, 4)}`, topMatches: num(D.top.matches), topSkill: D.top.skill + "%", topMatchups: D.top.matchups + "%" };
+  app.querySelectorAll("[data-v]").forEach(s => s.textContent = facts[s.dataset.v]);
+  const choose = i => { pick[turn] = i; turn = 1 - turn; fight(); };
+  $("roster").append(...D.chars.map((name, i) => el("button", { type: "button", textContent: name, onclick: () => choose(i) })), el("button", { type: "button", textContent: "Random", onclick: () => choose(Math.random() * D.chars.length | 0) }));
+  $("t1").onclick = () => { turn = 0; fight(); }; $("t2").onclick = () => { turn = 1; fight(); }; $("lead").oninput = fight;
+  $("tier").append(...["All ranks", ...D.tiers].map((t, i) => el("option", { value: i, textContent: t }))); $("tier").onchange = $("sort").onchange = cast;
+  $("scores").append(...Object.entries(D.rounds).map(([k, v]) => el("div", {}, el("span", { textContent: k }), el("span", { className: "fig", textContent: v + "%" })))); $("scores").style.setProperty("--cols", Object.values(D.rounds).map(v => v + "fr").join(" "));
+  fight(); curve(); models(); cast();
+}).catch(() => app.replaceChildren(el("div", { className: "wrap hero" }, el("p", { textContent: "The match data did not load. Check your internet and reload the page." }))));
+</script>
+</body>
+</html>

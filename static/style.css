@@ -113,7 +113,7 @@ td:last-child, th:last-child { padding-right: 0; }
 
 @media (max-width: 820px) {
   .hero, .split, .cards, .list li { grid-template-columns: minmax(0, 1fr); }
-  .flip > div { order: 0; }
+  .flip > div { order: 1; }
   .hero { gap: 1.5rem; }
   .bars { margin-top: .5rem; }
 }
