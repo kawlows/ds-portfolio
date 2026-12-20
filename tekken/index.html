@@ -7,23 +7,24 @@
 <meta name="description" content="What 671,349 ranked Tekken 8 matches say about rating, characters and matchups. Pick two characters and see the odds.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=Host+Grotesk:wght@400;500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap">
 <style>
 /* Hallmark · shape: app screen · genre: playful · theme: Console (deal 2/3, seed tekken-fighting-game-match-11e3·36aef635·2026-12-20·r0)
  * nav: top bar, the author and the code · signature: a character select screen where the life bars are the odds · states: loading, error, full
  * console: graphite · axes: dark/grotesk-sans/chromatic-amber · contrast: pass · v2.0.0 */
 /* Hallmark · waive 26b · no disabled attribute in the markup or script · every control always works */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: V, warm and cool mean player one and player two here, not person and instrument */
+@property --split { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 :root {
   color-scheme: dark;
   --color-paper: oklch(17% 0.008 250); --color-paper-2: oklch(21% 0.009 250); --color-paper-3: oklch(13.5% 0.007 250);
   --color-ink: oklch(95% 0.005 250); --color-ink-2: oklch(83% 0.008 250); --color-muted: oklch(73% 0.01 250);
   --color-rule: oklch(31% 0.01 250); --color-rule-2: oklch(45% 0.012 250);
-  --color-p1: #f47230; --color-p2: #4a9bff; --color-p1-soft: oklch(30% 0.07 45); --color-p2-soft: oklch(30% 0.07 255); --color-on: oklch(15% 0.02 250);
-  --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-figure: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
+  --color-p1: #f47230; --color-p2: #4a9bff; --color-p1-soft: oklch(30% 0.07 45); --color-p2-soft: oklch(30% 0.07 255); --color-on: oklch(15% 0.02 250); --color-white: #fff; --color-hurt: #e0182d; --color-dot1: rgb(90 25 0 / .25); --color-dot2: rgb(0 20 60 / .3);
+  --font-body: "Host Grotesk", ui-sans-serif, system-ui, sans-serif; --font-loud: "Barlow Condensed", "Arial Narrow", sans-serif; --font-figure: "Atkinson Hyperlegible Mono", ui-monospace, monospace;
   --radius-card: 10px; --radius-pill: 6px;
   --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 120px;
-  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 2.5rem; --text-hero: 4rem; --text-odds: 4.5rem;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 3.25rem; --text-hero: clamp(2.75rem, 7.6vw, 6rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --dur-short: 220ms;
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -32,7 +33,8 @@ html { scrollbar-color: var(--color-rule-2) var(--color-paper); }
 body { margin: 0; background: var(--color-paper); color: var(--color-ink); font: 400 var(--text-md)/1.55 var(--font-body); -webkit-font-smoothing: antialiased; }
 ::selection { background: var(--color-p1-soft); }
 :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
-h1, h2 { margin: 0; font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
+h1, h2, .loud { font: italic 800 1em/.9 var(--font-loud); text-transform: uppercase; letter-spacing: -0.01em; }
+h1, h2 { margin: 0; text-wrap: balance; overflow-wrap: break-word; min-width: 0; }
 h1 { font-size: var(--text-hero); } h2 { font-size: var(--text-xl); }
 p { margin: 0; max-width: 62ch; color: var(--color-ink-2); text-wrap: pretty; }
 a { color: var(--color-ink); text-decoration-color: var(--color-rule-2); text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-short) var(--ease-out); }
@@ -44,22 +46,43 @@ button, select, input { font: inherit; color: inherit; }
 .bar { border-bottom: 1px solid var(--color-rule); }
 .bar .wrap { display: flex; justify-content: space-between; gap: var(--space-md); padding-block: var(--space-md); font-size: var(--text-sm); }
 
-.hero { padding-block: var(--space-xl) var(--space-3xl); }
-.intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-xl); align-items: end; margin-bottom: var(--space-xl); }
+.hero { padding-block: var(--space-lg) var(--space-3xl); }
+.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-sm) var(--space-xl); margin-bottom: var(--space-lg); }
+.intro p { max-width: none; }
 
-/* The fight: two life bars that meet at the count of matches */
-.versus { display: grid; grid-template-columns: minmax(0, 1fr) 92px minmax(0, 1fr); gap: var(--space-xs) var(--space-md); align-items: end; }
-.side { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-md); min-width: 0; }
-.side.two { flex-direction: row-reverse; }
-.side b { font-weight: 500; font-size: var(--text-xl); letter-spacing: -0.03em; line-height: 1.1; min-width: 0; }
-.side .fig { font-size: var(--text-odds); line-height: 1; }
-.one .fig { color: var(--color-p1); } .two .fig { color: var(--color-p2); }
-.life { height: 34px; overflow: hidden; background: var(--color-paper-3); box-shadow: inset 0 0 0 1px var(--color-rule-2); border-radius: 3px; }
-.life i { display: block; height: 100%; transform: scaleX(var(--v, .5)); transition: transform var(--dur-short) var(--ease-out); }
-.life.l i { background: var(--color-p1); transform-origin: right; } .life.r i { background: var(--color-p2); transform-origin: left; }
-.clock { grid-row: 1 / 3; grid-column: 2; align-self: end; display: grid; justify-items: center; text-align: center; line-height: 1.2; }
-.clock .fig { font-size: 2.25rem; line-height: 1.1; }
-.say { margin: var(--space-md) 0 var(--space-lg); min-height: 3.2em; max-width: none; }
+/* The versus screen. The slash sits where the odds put it, so the favourite owns more of the floor. */
+.arena { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) var(--space-2xl); grid-template-rows: auto auto minmax(0, 1fr); height: clamp(230px, 29vw, 350px); padding: var(--space-lg); overflow: hidden; isolation: isolate; border-radius: var(--radius-card); background: var(--color-p1); color: var(--color-on); transition: --split .5s var(--ease-out); }
+.arena::before, .arena::after { content: ""; position: absolute; inset: 0; z-index: -1; }
+.arena::before { background: var(--color-white); clip-path: polygon(calc(var(--split) + 6%) 0, 100% 0, 100% 100%, calc(var(--split) - 8%) 100%); }
+.arena::after { background: linear-gradient(90deg, transparent 56%, var(--color-p2) 74%), radial-gradient(circle, var(--color-dot2) 28%, transparent 30%) 0 0 / 12px 12px, var(--color-p2); clip-path: polygon(calc(var(--split) + 7.2%) 0, 100% 0, 100% 100%, calc(var(--split) - 6.8%) 100%); }
+.arena.hit { animation: shake .16s linear; }
+@keyframes shake { 25% { transform: translate(5px, -3px); } 75% { transform: translate(-5px, 2px); } }
+.life { position: relative; height: 30px; overflow: hidden; background: var(--color-on); border: 3px solid var(--color-on); transform: skewX(-14deg); }
+.life i { position: absolute; inset: 0; transform: scaleX(var(--hp, 1)); transform-origin: right; background: var(--color-white); transition: transform 80ms linear; }
+.life i:first-child { background: var(--color-hurt); transition: transform .35s .18s var(--ease-out); }
+.life.r i { transform-origin: left; }
+.vs { position: absolute; top: calc(var(--space-lg) - 5px); left: 50%; transform: translateX(-50%); font-size: 2.5rem; line-height: 40px; color: var(--color-white); -webkit-text-stroke: 7px var(--color-on); paint-order: stroke fill; }
+.pips { display: flex; gap: var(--space-xs); } .pips.r { justify-content: flex-end; }
+.pips i { width: 26px; height: 10px; transform: skewX(-14deg); border: 2.5px solid var(--color-on); } .pips .won { background: var(--color-white); }
+.who { align-self: end; min-width: 0; margin-top: auto; } .who.two { text-align: right; }
+.who span { display: block; font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: .85; } .who small { font: 500 var(--text-sm)/1 var(--font-body); text-transform: none; letter-spacing: 0; }
+.who b { display: block; font-size: clamp(2rem, 8.4vw, 7rem); line-height: .86; white-space: nowrap; }
+.arena > .who { grid-row: 3; } .arena > .life { grid-row: 1; } .arena > .pips { grid-row: 2; }
+.call { position: absolute; top: 50%; left: 50%; padding: .04em .4em .1em; background: var(--color-on); color: var(--color-white); font-size: clamp(2.5rem, 8.5vw, 6.5rem); white-space: nowrap; transform: translate(-50%, -50%) skewX(-8deg); }
+.call:empty { display: none; } .call.in { animation: slam .2s var(--ease-out); }
+@keyframes slam { from { transform: translate(-50%, -50%) skewX(-8deg) scale(1.7); opacity: 0; } }
+.spark { position: absolute; width: 130px; height: 130px; translate: -50% -50%; pointer-events: none; animation: spark .24s ease-out forwards; background: var(--color-white); clip-path: polygon(50% 0, 57% 34%, 80% 10%, 67% 41%, 100% 38%, 71% 54%, 96% 78%, 62% 66%, 60% 100%, 46% 69%, 20% 94%, 34% 62%, 0 64%, 30% 48%, 6% 20%, 41% 35%); }
+@keyframes spark { from { transform: scale(.3) rotate(0); } to { transform: scale(1.15) rotate(24deg); opacity: 0; } }
+
+.say { margin: var(--space-md) 0; max-width: none; }
+.sims { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xl); }
+.go { min-height: 52px; padding: 0 var(--space-lg) var(--space-2xs); border: 0; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-on); font-size: 1.75rem; cursor: pointer; min-width: 8.5rem; transition: background-color var(--dur-short) var(--ease-out), transform 90ms; }
+.go:hover { background: var(--color-white); } .go:active { transform: scale(.96); }
+.go.alt { background: none; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-rule-2); } .go.alt:hover { box-shadow: inset 0 0 0 1.5px var(--color-ink); }
+.tally { display: grid; gap: var(--space-xs); margin-left: var(--space-md); }
+.ticks { display: grid; grid-template-columns: repeat(100, minmax(0, 1fr)); gap: 2px; height: 20px; }
+.ticks i { background: var(--color-paper-2); } .ticks .w0 { background: var(--color-p1); } .ticks .w1 { background: var(--color-p2); } .ticks [class] { animation: tick .2s var(--ease-out) backwards; }
+@keyframes tick { from { transform: scaleY(.1); opacity: 0; } }
 
 .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); margin-bottom: var(--space-md); }
 .turn { display: flex; border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); overflow: hidden; }
@@ -71,7 +94,7 @@ button, select, input { font: inherit; color: inherit; }
 .lead-in input { flex: 1; min-width: 0; height: 44px; accent-color: var(--color-ink); cursor: pointer; }
 .lead-in .fig { width: 5ch; text-align: right; font-size: var(--text-md); }
 .roster { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 1px; padding: 1px; background: var(--color-rule); border-radius: var(--radius-card); overflow: hidden; }
-.roster button { position: relative; min-height: 48px; padding: 0 var(--space-2xs); border: 0; background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; line-height: 1.15; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.roster button { position: relative; min-height: 48px; padding: 0 var(--space-2xs); border: 0; background: var(--color-paper-2); color: var(--color-ink-2); font: italic 800 1.25rem/1 var(--font-loud); text-transform: uppercase; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
 .roster button:hover { background: var(--color-rule); color: var(--color-ink); } .roster button:active { background: var(--color-rule-2); }
 .roster button:focus-visible { outline-offset: -3px; z-index: 1; }
 .roster .is1 { background: var(--color-p1); color: var(--color-on); } .roster .is2 { background: var(--color-p2); color: var(--color-on); }
@@ -79,6 +102,11 @@ button, select, input { font: inherit; color: inherit; }
 .roster .is1:hover, .roster .is2:hover { color: var(--color-on); }
 
 .part { padding-bottom: var(--space-3xl); }
+/* Roger gets a poster of his own */
+.poster { margin-bottom: var(--space-3xl); background: linear-gradient(90deg, var(--color-p1) 36%, transparent 44% 52%, var(--color-p1) 60%), radial-gradient(circle, var(--color-dot1) 28%, transparent 30%) 0 0 / 12px 12px, var(--color-p1); color: var(--color-on); overflow: hidden; }
+.poster .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--space-xl); align-items: center; padding-block: var(--space-2xl); }
+.poster h2 { font-size: clamp(4rem, 13vw, 11rem); line-height: .8; } .poster h2 span { display: block; }
+.poster p { color: var(--color-on); font-size: var(--text-lg); font-weight: 500; line-height: 1.45; }
 .two-col { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
 .two-col h2, .stack h2 { margin-bottom: var(--space-lg); } .two-col p + p { margin-top: var(--space-md); }
 .lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl); }
@@ -96,7 +124,7 @@ td.fig, th.n { text-align: right; } td.fig { color: var(--color-ink); }
 .chart .named { fill: var(--color-ink); font-size: 15px; }
 .tip { position: absolute; z-index: 2; pointer-events: none; transform: translate(-50%, calc(-100% - 14px)); padding: var(--space-xs) var(--space-sm); border: 1px solid var(--color-rule-2); border-radius: var(--radius-pill); background: var(--color-paper-3); font-size: var(--text-sm); line-height: 1.4; white-space: nowrap; }
 details { margin-top: var(--space-md); font-size: var(--text-sm); } summary { cursor: pointer; color: var(--color-ink-2); min-height: 32px; } summary:hover { color: var(--color-ink); }
-.models td:nth-child(2) { width: 46%; } .track { display: block; height: 12px; background: var(--color-paper-3); } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--color-p2); border-radius: 0 3px 3px 0; }
+.models td:nth-child(2) { width: 46%; } .track { display: block; height: 14px; background: var(--color-paper-3); transform: skewX(-14deg); } .track i { display: block; height: 100%; width: calc(var(--v) * 1%); background: var(--color-p2); }
 
 .filters { display: flex; flex-wrap: wrap; gap: var(--space-md); margin: var(--space-lg) 0; }
 .filters label { display: grid; gap: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
@@ -108,25 +136,26 @@ select { min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--c
 .ends { display: flex; justify-content: space-between; }
 
 .scores { display: grid; grid-template-columns: var(--cols); gap: 2px; margin: var(--space-lg) 0 var(--space-md); }
-.scores div { display: grid; gap: var(--space-2xs); padding: var(--space-md); background: var(--color-paper-2); border-top: 6px solid var(--color-p2); } .scores .fig { font-size: var(--text-xl); line-height: 1.1; }
+.scores div { display: grid; gap: var(--space-2xs); padding: var(--space-md); background: var(--color-paper-2); border-top: 6px solid var(--color-p2); } .scores .loud { font-size: var(--text-xl); }
 .foot { border-top: 1px solid var(--color-rule); padding-block: var(--space-xl) var(--space-2xl); }
 .foot p { font-size: var(--text-sm); color: var(--color-muted); }
 
 @media (max-width: 64rem) {
-  :root { --text-hero: 3rem; --text-odds: 3.25rem; --text-xl: 2rem; --space-3xl: 88px; }
-  .roster { grid-template-columns: repeat(6, minmax(0, 1fr)); } .intro, .two-col { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .two-col { gap: var(--space-xl); }
+  :root { --text-xl: 2.75rem; --space-3xl: 88px; }
+  .roster { grid-template-columns: repeat(6, minmax(0, 1fr)); } .roster button:last-child { grid-column: span 5; } .two-col, .poster .wrap { grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); } .two-col { gap: var(--space-xl); } .poster { background: var(--color-p1); }
 }
 @media (max-width: 40rem) {
-  :root { --text-hero: 2.5rem; --text-odds: 2.5rem; --text-xl: 1.625rem; --space-xl: 24px; --space-3xl: 72px; }
+  :root { --text-xl: 2.25rem; --space-xl: 24px; --space-3xl: 72px; }
   .wrap { padding-inline: var(--space-md); }
-  .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .versus { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs) 2px; } .clock { display: none; }
-  .side, .side.two { flex-direction: column; align-items: flex-start; gap: 0; } .side.two { align-items: flex-end; } .side b { font-size: var(--text-lg); }
-  .lead-in { flex-basis: 100%; flex-wrap: wrap; } .turn { width: 100%; } .turn button { flex: 1; min-width: 0; }
+  .roster { grid-template-columns: repeat(4, minmax(0, 1fr)); } .roster button:last-child { grid-column: auto; }
+  .arena { padding: var(--space-md); column-gap: 44px; } .vs { top: 10px; font-size: 1.75rem; } .life { height: 22px; } .pips i { width: 18px; height: 8px; }
+  .roster button { font-size: 1.0625rem; }
+  .sims { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tally { grid-column: 1 / -1; margin: var(--space-xs) 0 0; } .ticks { grid-template-columns: repeat(50, minmax(0, 1fr)); height: 30px; } .go { min-width: 0; }
+  .lead-in { flex-basis: 100%; flex-wrap: wrap; } .turn { width: 100%; } .turn button { flex: 1; min-width: 0; padding: 0 var(--space-2xs); white-space: nowrap; }
   .cast .pick { display: none; } .cast th[scope=row] { width: 88px; font-size: var(--text-sm); } .cast .n, .cast .fig { width: 52px; } .cast .plot-cell { padding-inline: var(--space-xs); }
   .scores div { padding: var(--space-sm) var(--space-xs); } .lists { gap: var(--space-md); }
 }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .spark { display: none; } }
 </style>
 </head>
 <body>
@@ -137,14 +166,20 @@ select { min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--c
 <template id="page">
   <section class="wrap hero">
     <div class="intro"><h1>Is it the matchup, or you?</h1>
-      <p>In <span data-v="matches"></span> ranked Tekken 8 matches, the rating gap mattered and the matchup barely did. Pick a fight to see the odds.</p></div>
-    <div class="versus">
-      <div class="side one"><b id="n1"></b><span class="fig" id="o1"></span></div>
-      <div class="clock"><span class="small">out of</span><span class="fig">100</span></div>
-      <div class="side two"><b id="n2"></b><span class="fig" id="o2"></span></div>
-      <div class="life l"><i id="b1"></i></div><div class="life r"><i id="b2"></i></div>
+      <p>In <span data-v="matches"></span> ranked Tekken 8 matches, the rating gap mattered and the matchup barely did.</p></div>
+    <div class="arena" id="arena">
+      <div class="life l" id="l0" aria-hidden="true"><i></i><i></i></div><div class="life r" id="l1" aria-hidden="true"><i></i><i></i></div>
+      <span class="vs loud" aria-hidden="true">VS</span>
+      <div class="pips" id="r0" aria-hidden="true"><i></i><i></i><i></i></div><div class="pips r" id="r1" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="who loud"><span id="o1"></span><b id="n1"></b></div>
+      <div class="who two loud"><span id="o2"></span><b id="n2"></b></div>
+      <div class="call loud" id="call" aria-hidden="true"></div>
     </div>
     <p class="say" id="say" aria-live="polite"></p>
+    <div class="sims">
+      <button type="button" class="go loud" id="go">Fight</button><button type="button" class="go alt loud" id="go100">Play 100</button>
+      <div class="tally"><div class="ticks" id="ticks" aria-hidden="true"></div><span class="small" id="sim" aria-live="polite"></span></div>
+    </div>
     <div class="controls">
       <div class="turn" role="group" aria-label="Whose character to pick"><button type="button" id="t1">Pick yours</button><button type="button" id="t2">Pick your opponent</button></div>
       <label class="lead-in"><span>Your rating lead</span><input type="range" id="lead" min="-400" max="400" step="25" value="0"><span class="fig" id="leadv">0</span></label>
@@ -155,10 +190,12 @@ select { min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--c
   <section class="wrap part two-col">
     <div><h2>No single matchup stands out</h2>
       <p>I compared all <span data-v="pairs"></span> pairings with what the ratings and the two characters’ overall strength predict. After correcting for testing so many, none was clearly off. The typical pairing moves the odds by about <span data-v="swing"></span> points.</p>
-      <p>Roger, the newest character, is the odd one out. He beats equally rated opponents about <span data-v="roger"></span> of the time, whoever they play.</p>
       <p>For a typical pairing I could only have spotted a gap of about <span data-v="detect"></span> points or more, so treat small differences in these lists as noise.</p></div>
     <div class="lists"><table id="easy"></table><table id="hard"></table></div>
   </section>
+
+  <section class="poster"><div class="wrap"><h2><span>Roger</span><span data-v="roger"></span></h2>
+    <p>The newest character is the odd one out. That’s how often he beats an equally rated opponent, whoever they play.</p></div></section>
 
   <section class="wrap part two-col">
     <div><h2>The rating gap does most of the work</h2>
@@ -193,6 +230,7 @@ select { min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--c
     <h2>How I did it</h2>
     <div><p>I took 160 random windows of about 12 minutes from <span data-v="dates"></span>. That gave <span data-v="matches"></span> matches from <span data-v="players"></span> players. Draws are left out of the win rates.</p>
       <p>The odds come from a logistic regression on rating and characters, plus a matchup term that shrinks towards zero when there are few matches. I also estimated the matchups in two separate halves of the data. They agreed only weakly, with a correlation of <span data-v="agree"></span>.</p>
+      <p>The fights at the top are simulated. I turn the match odds into the chance of winning one round, then play first to three.</p>
       <p>The site can’t see disconnects, and the data covers four weeks and two versions of the game. Tournament play could look different.</p></div>
   </section>
 </template>
@@ -208,10 +246,10 @@ function odds(a, b, lead) {
   const even = a === b ? .5 : D.even[a][b] / 100, g = lead / 100;
   return 1 / (1 + Math.exp(-(Math.log(even / (1 - even)) + D.skill[0] * g + D.skill[1] * Math.sign(g) * Math.abs(g) ** 1.5)));
 }
-function fight() {
+function show() {
   const [a, b] = pick, lead = +$("lead").value, p = odds(a, b, lead), you = Math.round(p * 100), [x, y] = [D.chars[a], D.chars[b]];
-  $("n1").textContent = x; $("n2").textContent = y; $("o1").textContent = you; $("o2").textContent = 100 - you;
-  $("b1").style.setProperty("--v", p); $("b2").style.setProperty("--v", 1 - p);
+  $("n1").textContent = x; $("n2").textContent = y; $("o1").replaceChildren(you + "%"); $("o2").replaceChildren(100 - you + "%");
+  $("arena").style.setProperty("--split", p * 100 + "%");
   $("leadv").textContent = lead > 0 ? "+" + lead : lead;
   const gap = lead ? `With a rating ${Math.abs(lead)} points ${lead > 0 ? "higher" : "lower"}` : "At equal ratings";
   $("say").textContent = a === b ? `${gap}, you’d win about ${you} of 100 ${x} mirror matches.` : `${gap}, your ${x} would win about ${you} of 100 matches against ${y}. The estimate uses ${num(D.count[a][b])} real matches of this pairing.`;
@@ -220,6 +258,66 @@ function fight() {
   const others = D.chars.map((name, i) => i).filter(i => i !== a).sort((i, j) => D.even[a][j] - D.even[a][i]);
   const list = (id, title, rows) => $(id).replaceChildren(el("caption", { textContent: title }), el("tbody", {}, ...rows.map(i => el("tr", {}, el("th", { scope: "row", textContent: D.chars[i] }), el("td", { className: "fig", textContent: D.even[a][i].toFixed(1) + "%" })))));
   list("easy", `Best for ${x}`, others.slice(0, 5)); list("hard", `Worst for ${x}`, others.slice(-5).reverse());
+}
+
+// Simulated matches. The odds are for a whole match, first to three rounds, so work back to the chance of one round.
+function roundChance(match) {
+  let lo = 0, hi = 1;
+  for (let i = 0; i < 40; i++) { const p = (lo + hi) / 2, q = 1 - p; p ** 3 * (1 + 3 * q + 6 * q * q) < match ? lo = p : hi = p; }
+  return (lo + hi) / 2;
+}
+function simulate(match) {
+  const p = roundChance(match), won = [0, 0], rounds = [];
+  while (won[0] < 3 && won[1] < 3) { const w = Math.random() < p ? 0 : 1; won[w]++; rounds.push(w); }
+  return { rounds, won, winner: won[0] === 3 ? 0 : 1 };
+}
+let match = null, run = 0, past = [];
+const wait = ms => new Promise(done => setTimeout(done, ms)), calm = matchMedia("(prefers-reduced-motion: reduce)");
+const chance = () => odds(...pick, +$("lead").value), name = side => D.chars[pick[side]];
+const health = life => life.forEach((v, side) => $("l" + side).style.setProperty("--hp", v / 100));
+const roundsWon = won => won.forEach((n, side) => [...$("r" + side).children].forEach((pip, i) => pip.classList.toggle("won", (side ? 2 - i : i) < n)));
+function call(text) { const c = $("call"); c.textContent = text; c.classList.remove("in"); void c.offsetWidth; c.classList.add("in"); }
+function hit(side) {
+  const a = $("arena"), s = el("div", { className: "spark", onanimationend: () => s.remove() });
+  s.style.left = (side ? 60 : 18) + Math.random() * 22 + "%"; s.style.top = 34 + Math.random() * 36 + "%"; a.append(s);
+  a.classList.remove("hit"); void a.offsetWidth; a.classList.add("hit");
+}
+function tally(fresh) {
+  [...$("ticks").children].forEach((t, i) => { t.className = past[i] === undefined ? "" : "w" + past[i]; t.style.animationDelay = fresh ? i * 9 + "ms" : "0ms"; });
+  const wins = past.filter(w => !w).length;
+  $("sim").textContent = past.length ? (pick[0] === pick[1] ? `You won ${wins} of ${past.length} simulated ${past.length === 1 ? "match" : "matches"}` : `${name(0)} won ${wins} and ${name(1)} won ${past.length - wins} of ${past.length} simulated ${past.length === 1 ? "match" : "matches"}`) : "Simulated from the odds above. Luck still decides a lot.";
+}
+function reset() { run++; match = null; past = []; health([100, 100]); roundsWon([0, 0]); $("call").textContent = ""; $("go").textContent = "Fight"; tally(); }
+function settle() {
+  run++;
+  const { won, winner } = match; match = null;
+  health(winner ? [0, 60] : [60, 0]); roundsWon(won); call(pick[0] === pick[1] ? (winner ? "You lose" : "You win") : `${name(winner)} wins`);
+  past = [...past, winner].slice(-100); $("go").textContent = "Again"; tally();
+}
+async function play() {
+  if (match) return settle();
+  match = simulate(chance());
+  if (calm.matches) return settle();
+  const me = ++run, won = [0, 0], on = async ms => { await wait(ms); return me === run; };
+  $("go").textContent = "Skip"; roundsWon(won);
+  for (const [i, winner] of match.rounds.entries()) {
+    health([100, 100]); call(i === 4 ? "Final round" : `Round ${i + 1}`);
+    if (!await on(620)) return;
+    call("Fight"); if (!await on(320)) return;
+    $("call").textContent = "";
+    // The loser takes enough hits to fall. The winner takes fewer, sometimes none.
+    const loser = 1 - winner, n = 4 + (Math.random() * 3 | 0), k = Math.random() * n | 0, life = [100, 100];
+    const hits = [...Array(n - 1).fill(loser), ...Array(k).fill(winner)].sort(() => Math.random() - .5).concat(loser);
+    for (const side of hits) { life[side] = Math.max(0, life[side] - (side === loser ? 100 / n : 90 / n)); if (life[side] < 1) life[side] = 0; health(life); hit(side); if (!await on(110 + Math.random() * 120)) return; }
+    won[winner]++; roundsWon(won); call(k ? "K.O." : "Perfect");
+    if (!await on(800)) return;
+  }
+  settle();
+}
+function play100() {
+  run++; match = null; const p = chance();
+  past = Array.from({ length: 100 }, () => simulate(p).winner);
+  health([100, 100]); roundsWon([0, 0]); $("call").textContent = ""; $("go").textContent = "Fight"; tally(true);
 }
 
 function curve() {
@@ -266,12 +364,13 @@ fetch("data.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error
   const day = s => new Date(s + "T00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", timeZone: "UTC" });
   const facts = { matches: num(D.matches), players: num(D.players), pairs: num(D.pairs), swing: D.swing, detect: D.detect, roger: Math.round(D.even[D.chars.indexOf("Roger")].reduce((a, b) => a + b, 0) / D.chars.length) + "%", agree: D.agree, side: D.side[0].toFixed(1) + "%", dates: `${day(D.from)} to ${day(D.to)} ${D.to.slice(0, 4)}`, topMatches: num(D.top.matches), topSkill: D.top.skill + "%", topMatchups: D.top.matchups + "%" };
   app.querySelectorAll("[data-v]").forEach(s => s.textContent = facts[s.dataset.v]);
-  const choose = i => { pick[turn] = i; turn = 1 - turn; fight(); };
+  const choose = i => { pick[turn] = i; turn = 1 - turn; show(); reset(); };
   $("roster").append(...D.chars.map((name, i) => el("button", { type: "button", textContent: name, onclick: () => choose(i) })), el("button", { type: "button", textContent: "Random", onclick: () => choose(Math.random() * D.chars.length | 0) }));
-  $("t1").onclick = () => { turn = 0; fight(); }; $("t2").onclick = () => { turn = 1; fight(); }; $("lead").oninput = fight;
+  $("t1").onclick = () => { turn = 0; show(); }; $("t2").onclick = () => { turn = 1; show(); }; $("lead").oninput = () => { show(); reset(); };
+  $("go").onclick = play; $("go100").onclick = play100; $("ticks").append(...Array.from({ length: 100 }, () => el("i")));
   $("tier").append(...["All ranks", ...D.tiers].map((t, i) => el("option", { value: i, textContent: t }))); $("tier").onchange = $("sort").onchange = cast;
-  $("scores").append(...Object.entries(D.rounds).map(([k, v]) => el("div", {}, el("span", { textContent: k }), el("span", { className: "fig", textContent: v + "%" })))); $("scores").style.setProperty("--cols", Object.values(D.rounds).map(v => v + "fr").join(" "));
-  fight(); curve(); models(); cast();
+  $("scores").append(...Object.entries(D.rounds).map(([k, v]) => el("div", {}, el("span", { textContent: k }), el("span", { className: "loud", textContent: v + "%" })))); $("scores").style.setProperty("--cols", Object.values(D.rounds).map(v => v + "fr").join(" "));
+  show(); reset(); curve(); models(); cast();
 }).catch(() => app.replaceChildren(el("div", { className: "wrap hero" }, el("p", { textContent: "The match data did not load. Check your internet and reload the page." }))));
 </script>
 </body>
