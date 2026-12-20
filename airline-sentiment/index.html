@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading airline complaints</title>
+<meta name="description" content="A sentiment model trained on 14,406 airline tweets, then tested on full-length reviews it was never meant for.">
+<meta property="og:title" content="Reading airline complaints">
+<meta property="og:description" content="A sentiment model trained on 14,406 airline tweets, then tested on full-length reviews it was never meant for.">
+<link rel="icon" href="/ds-portfolio/static/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/ds-portfolio/static/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ds-portfolio/static/code.css">
+<link rel="stylesheet" href="/ds-portfolio/static/style.css">
+
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<nav class="top wrap" aria-label="Main">
+  <a class="name" href="/ds-portfolio/">Karl Michael Gaca</a>
+  <a href="/ds-portfolio/#projects">Projects</a>
+  <a href="/ds-portfolio/#class-work">Class work</a>
+  <a href="/ds-portfolio/#about">About</a>
+</nav>
+<div id="content">
+<main class="wrap article">
+<header><h1>Reading airline complaints</h1>
+<p class="lead">We trained a model to tell whether a tweet about a US airline is negative, neutral or positive. It got 79.1% of 2,882 new tweets right.</p>
+<p>DS411 team project with Leann Joy Budlong, Eumir Maling, Andrea Keavy Ocay and Althea Jade Panilag.</p></header>
+<figure class="matrix"><div class="scroll"><table>
+<caption>What the model said about each kind of tweet</caption>
+<thead><tr><th></th><th>Called negative</th><th>Called neutral</th><th>Called positive</th></tr></thead>
+<tbody><tr><th>Negative tweets</th><td class="d">1,604</td><td>150</td><td>61</td></tr>
+<tr><th>Neutral tweets</th><td>181</td><td class="c">357</td><td>71</td></tr>
+<tr><th>Positive tweets</th><td>69</td><td>70</td><td class="c">319</td></tr></tbody></table></div></figure>
+<div class="prose">
+<h2>How it works</h2>
+<p>The data is 14,406 tweets from February 2015, after removing duplicates so the same text couldn't sit in both training and test. We cleaned the text with NLTK, turned words and word pairs into TF-IDF scores, and trained three models on the same split. A linear SVM came out ahead, with logistic regression almost tied.</p>
+<p>NLTK's standard stopword list throws away "not", "no" and "never". In this data "not" is the second most common word in negative tweets, so we kept our own list.</p>
+<h2>Why accuracy isn't the whole story</h2>
+<p>63% of the tweets are complaints, so a model that always answers "negative" would already score 63%. We used macro-F1, which counts each class equally. Ours is 0.726, against about 0.26 for always answering "negative".</p>
+<p>Neutral tweets are the hardest. Many are questions about delays and bookings, so they use the same words as complaints.</p>
+<h2>A harder test</h2>
+<p>We then ran the model on 640 full-length airline reviews. These average 133 words, where a tweet has about 18. Accuracy was 72.5%, which sounds fine until you look at macro-F1: it fell to 0.384. The model called 566 of the 640 reviews negative and found only 27% of the positive ones.</p>
+<p>Sarcasm also beats it. "Great, another 3 hour delay. Thanks so much, love it" comes out as positive.</p>
+</div>
+</main>
+
+</div>
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p>I'm looking for an internship in 2027. Email is the fastest way to reach me.</p>
+    <p class="contact"><a href="mailto:gaca.karlmichael@gmail.com">gaca.karlmichael@gmail.com</a> <a href="https://github.com/kawlows">github.com/kawlows</a></p>
+  </div>
+</footer>
+</body>
+</html>
