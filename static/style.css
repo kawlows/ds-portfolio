@@ -47,8 +47,6 @@ a:hover { text-decoration-thickness: 5px; }
 .facts dt { font-size: clamp(1.5rem, 2.6vw, 2.125rem); line-height: 1.15; font-weight: 700; color: var(--yellow); }
 .facts dd { margin: .35rem 0 0; color: #c9c9c9; }
 .work { padding-top: clamp(4rem, 9vw, 7.5rem); }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
-.pair img { width: 100%; }
 .shot { width: 100%; }
 .frame { display: block; overflow: hidden; }
 .frame img { transition: transform .35s cubic-bezier(.2, .7, .2, 1); }

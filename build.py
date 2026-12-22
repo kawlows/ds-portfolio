@@ -44,7 +44,7 @@ def write(address, title, description, body, head=""):
     page = LAYOUT
     for key, value in {"title": html.escape(title), "description": html.escape(description, quote=True),
                        "head": head, "body": body,
-                       "credit": '\n    <p class="credit">SONARA award photo from USTP.</p>' if "sonara-team" in body else ""}.items():
+                       "credit": '\n    <p class="credit">SONARA award photo from USTP. <a href="https://commons.wikimedia.org/wiki/File:Banaue_Philippines_Batad-Rice-Terraces-03.jpg">Rice terraces photo</a> by CEphoto, Uwe Aranas, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</p>' if "sonara-team" in body else ""}.items():
         page = page.replace("{{" + key + "}}", value)
     target = OUT / address / "index.html"
     target.parent.mkdir(parents=True, exist_ok=True)
