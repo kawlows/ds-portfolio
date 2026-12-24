@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
 <style>
-/* Hallmark · v2.0.0 · theme: custom · idea: "a versus screen where the slash sits on the real odds" · genre: playful · hero: orange against blue, health bars above · faces: Dela Gothic One, Zen Kaku Gothic New */
 /* One line splits the screen where the odds are. Drag it to change the rating. In a fight every hit moves it. */
 @property --split { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
 :root {
@@ -81,7 +80,7 @@ dialog :focus-visible { outline-color: var(--paper); }
 .close { min-height: 48px; padding: 0 20px; border: 2px solid var(--paper); background: none; } .close:hover { background: var(--paper); color: var(--ink); }
 .cast { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 4px; }
 .cast button { display: grid; align-content: space-between; min-height: 92px; padding: 10px 12px 12px; border: 0; background: var(--c); color: var(--ink); text-align: left; }
-.cast button:hover, .cast [aria-pressed=true] { background: var(--paper); } .cast button span { font-size: 15px; font-weight: 700; } .cast button b { font: 400 1.3rem/1 var(--font-big); white-space: nowrap; }
+.cast button:hover, .cast [aria-pressed=true] { background: var(--paper); } .cast button span { font-size: 15px; font-weight: 700; } .cast .win { font: 400 1.9rem/1 var(--font-big); } .cast button b { font: 400 1.3rem/1 var(--font-big); white-space: nowrap; }
 
 /* ---- Below the fight ---- */
 .part { padding: clamp(80px, 12vh, 132px) var(--edge) 0; }
@@ -90,7 +89,7 @@ dialog :focus-visible { outline-color: var(--paper); }
 .rows li { position: relative; display: flex; align-items: center; justify-content: space-between; height: clamp(44px, 6.4vh, 58px); margin-bottom: 3px; padding: 0 var(--edge); background: var(--p1); font-weight: 700; isolation: isolate; }
 .rows li::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--p2); clip-path: polygon(calc(var(--v) + .8%) 0, 100% 0, 100% 100%, calc(var(--v) - .8%) 100%); }
 .rows .top { height: clamp(88px, 13vh, 120px); margin-bottom: 28px; font: 400 clamp(1.1rem, 2.2vw, 2rem)/1.15 var(--font-big); } .rows .top::before { clip-path: polygon(calc(var(--v) + 1.6%) 0, 100% 0, 100% 100%, calc(var(--v) - 1.6%) 100%); }
-.tier { display: flex; align-items: center; gap: 12px; margin-top: 28px; } select { min-height: 48px; max-width: 100%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); font-weight: 700; }
+.tier { display: flex; align-items: center; gap: 12px; margin-top: 28px; } select { min-width: 0; min-height: 48px; max-width: 100%; padding: 0 12px; border: 2px solid var(--ink); border-radius: 0; background: var(--paper); font-weight: 700; }
 .bars { position: relative; display: grid; grid-template-columns: repeat(43, minmax(0, 1fr)); gap: 2px; align-items: end; --h: max(56svh, 400px); height: var(--h); margin-top: 28px; }
 .bars div { position: relative; height: calc(var(--v) / 62 * 100%); background: var(--c); }
 .bars b { position: absolute; left: 50%; bottom: 0; height: calc(var(--low) / 62 * var(--h) - 12px); text-align: end; writing-mode: vertical-rl; rotate: 180deg; translate: -50% 0; font: 400 clamp(.7rem, 1.1vw, 1.1rem)/1 var(--font-big); white-space: nowrap; }
@@ -262,7 +261,7 @@ function bars() {
 function choose(side) {
   turn = side; $("pick-title").textContent = side ? `Who is your ${name(0)} fighting?` : "Pick your character"; $("pick-note").textContent = side ? "The number is your chance of winning." : "";
   $("cast").replaceChildren(...D.chars.map((c, i) => {
-    const b = el("button", { type: "button", ariaPressed: String(pick[side] === i), onclick: () => { pick[side] = i; $("picker").close(); reset(); } }, el("span", { textContent: side ? Math.round(odds(pick[0], i, lead()) * 100) + "%" : kana(c).replace("|", "") }), el("b", { textContent: c }));
+    const b = el("button", { type: "button", ariaPressed: String(pick[side] === i), onclick: () => { pick[side] = i; $("picker").close(); reset(); } }, el("span", { className: side ? "win" : "", textContent: side ? Math.round(odds(pick[0], i, lead()) * 100) + "%" : kana(c).replace("|", "") }), el("b", { textContent: c }));
     b.style.setProperty("--c", `var(--p${side + 1})`); return b;
   }));
   $("picker").showModal();
